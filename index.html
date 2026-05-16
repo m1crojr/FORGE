@@ -1,0 +1,626 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0d0d0d;--bg2:#161616;--bg3:#1e1e1e;--bg4:#262626;
+--text:#e8e8e8;--muted:#888;--dim:#555;
+--accent:#c8ff00;--accent2:#00e5ff;--accent3:#ff4d6d;
+--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+}
+body,html{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px}
+.app{max-width:680px;margin:0 auto;min-height:600px;background:var(--bg)}
+.screen{display:none}.screen.active{display:block}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.nav-logo{font-family:'Teko',sans-serif;font-size:28px;font-weight:700;letter-spacing:2px;color:var(--accent)}
+.nav-back{background:none;border:1px solid var(--border2);color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif}
+.nav-back:hover{border-color:var(--accent);color:var(--accent)}
+
+/* HOME */
+.hero{padding:28px 20px 20px;border-bottom:1px solid var(--border)}
+.hero-day{font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.hero-title{font-family:'Teko',sans-serif;font-size:52px;font-weight:700;line-height:1;color:var(--text);margin-bottom:4px}
+.hero-title span{color:var(--accent)}
+.hero-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.start-btn{display:block;width:100%;padding:16px;background:var(--accent);color:#000;font-family:'Teko',sans-serif;font-size:22px;font-weight:700;letter-spacing:3px;border:none;border-radius:8px;cursor:pointer;text-align:center;transition:opacity .15s}
+.start-btn:hover{opacity:.85}
+.start-btn.secondary{background:transparent;border:1px solid var(--border2);color:var(--text);font-size:16px;letter-spacing:1px;margin-top:10px}
+.start-btn.secondary:hover{border-color:var(--accent2);color:var(--accent2)}
+
+/* SPLIT GRID */
+.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);padding:20px 20px 10px}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 20px}
+.split-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border-color .15s,background .15s;position:relative;overflow:hidden}
+.split-card:hover,.split-card.active{border-color:var(--accent);background:var(--bg4)}
+.split-card.active::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent)}
+.split-name{font-family:'Teko',sans-serif;font-size:20px;font-weight:600;color:var(--text);margin-bottom:2px}
+.split-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.split-badge{display:inline-block;font-size:10px;letter-spacing:1px;padding:3px 8px;border-radius:4px;background:rgba(200,255,0,0.1);color:var(--accent);margin-top:8px}
+
+/* DAY SELECTOR */
+.day-row{display:flex;gap:8px;padding:0 20px 20px;overflow-x:auto;scrollbar-width:none}
+.day-btn{flex-shrink:0;padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;cursor:pointer;text-align:center;transition:all .15s}
+.day-btn:hover,.day-btn.active{background:var(--accent);border-color:var(--accent)}
+.day-btn.active .day-label,.day-btn:hover .day-label{color:#000}
+.day-btn.active .day-name,.day-btn:hover .day-name{color:#000}
+.day-btn.rest-day{opacity:.45}
+.day-label{font-family:'Teko',sans-serif;font-size:18px;font-weight:700;color:var(--text);display:block}
+.day-name{font-size:10px;color:var(--muted);display:block;margin-top:1px}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat-cell{background:var(--bg2);padding:14px 20px;text-align:center}
+.stat-val{font-family:'Teko',sans-serif;font-size:26px;font-weight:700;color:var(--accent2);display:block}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-top:2px;display:block}
+
+/* WORKOUT SCREEN */
+.workout-header{padding:20px 20px 0}
+.workout-day-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.workout-title{font-family:'Teko',sans-serif;font-size:44px;font-weight:700;color:var(--text);line-height:1;margin-bottom:4px}
+.workout-meta{font-size:12px;color:var(--muted);margin-bottom:20px}
+.warmup-banner{margin:0 20px 16px;padding:12px 16px;background:rgba(255,77,109,0.08);border:1px solid rgba(255,77,109,0.2);border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.warmup-banner:hover{background:rgba(255,77,109,0.14)}
+.warmup-label{font-size:12px;color:var(--accent3);font-weight:500;letter-spacing:1px}
+.warmup-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.warmup-arrow{color:var(--accent3);font-size:18px}
+.ex-list{padding:0 20px}
+.ex-type-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+.ex-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.ex-card:hover{border-color:var(--border2)}
+.ex-card-top{display:flex;align-items:center;justify-content:space-between}
+.ex-card-name{font-family:'Teko',sans-serif;font-size:20px;font-weight:600;color:var(--text)}
+.ex-card-muscle{font-size:11px;color:var(--muted);margin-top:2px}
+.ex-pills{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pill{font-size:10px;letter-spacing:1px;padding:4px 10px;border-radius:20px;background:var(--bg4);border:1px solid var(--border);color:var(--muted)}
+.pill.sets{color:var(--accent2);border-color:rgba(0,229,255,0.2);background:rgba(0,229,255,0.05)}
+.pill.reps{color:var(--accent);border-color:rgba(200,255,0,0.2);background:rgba(200,255,0,0.05)}
+.pill.rest{color:var(--accent3);border-color:rgba(255,77,109,0.2);background:rgba(255,77,109,0.05)}
+
+/* ACTIVE EXERCISE */
+.active-ex-header{padding:20px 20px 14px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.ex-progress{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.ex-big-name{font-family:'Teko',sans-serif;font-size:42px;font-weight:700;color:var(--text);line-height:1}
+.ex-target{font-size:12px;color:var(--muted);margin-top:4px}
+.anim-box{margin:0 20px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-top:16px}
+.anim-inner{text-align:center}
+.anim-icon{font-size:60px;margin-bottom:8px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.anim-label{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.anim-muscle{position:absolute;top:10px;right:10px;font-size:10px;color:var(--accent);background:rgba(200,255,0,0.08);border:1px solid rgba(200,255,0,0.15);padding:4px 8px;border-radius:4px;letter-spacing:1px;text-transform:uppercase}
+.form-cue{margin:16px 20px 0;padding:12px 14px;background:var(--bg3);border-left:3px solid var(--accent2);border-radius:0 8px 8px 0}
+.form-cue-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
+.form-cue-text{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* SET LOGGER */
+.set-section{padding:16px 20px 0}
+.set-header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.set-section-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.set-log-row{display:grid;grid-template-columns:40px 1fr 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.set-num{font-family:'Teko',sans-serif;font-size:16px;color:var(--dim);text-align:center}
+.set-input{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:8px 12px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;width:100%;text-align:center}
+.set-input:focus{outline:none;border-color:var(--accent2)}
+.set-input::placeholder{color:var(--dim)}
+.set-done-btn{padding:8px 14px;background:var(--bg4);border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;font-size:12px;white-space:nowrap;transition:all .15s}
+.set-done-btn:hover,.set-done-btn.logged{background:var(--accent);border-color:var(--accent);color:#000;font-weight:500}
+.log-set-label{font-size:10px;color:var(--dim);text-align:center;margin-top:2px}
+
+/* REST TIMER */
+.rest-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.94);z-index:100;align-items:center;justify-content:center;flex-direction:column}
+.rest-overlay.show{display:flex}
+.rest-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.rest-ring{position:relative;width:180px;height:180px;margin-bottom:24px}
+.rest-circle-bg{stroke:var(--bg4);stroke-width:8;fill:none}
+.rest-circle-prog{stroke:var(--accent);stroke-width:8;fill:none;stroke-linecap:round;transition:stroke-dashoffset .9s linear;transform-origin:center;transform:rotate(-90deg)}
+.rest-time{font-family:'Teko',sans-serif;font-size:56px;font-weight:700;color:var(--text);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.rest-type{font-size:11px;color:var(--muted);position:absolute;bottom:40px;left:50%;transform:translateX(-50%);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.skip-btn{padding:12px 32px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.skip-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* WARMUP SCREEN */
+.wu-list{padding:0 20px}
+.wu-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:14px}
+.wu-icon{font-size:28px;min-width:40px;text-align:center}
+.wu-body{flex:1}
+.wu-name{font-family:'Teko',sans-serif;font-size:18px;font-weight:600;color:var(--text)}
+.wu-detail{font-size:12px;color:var(--muted);margin-top:2px}
+.wu-cue{font-size:11px;color:var(--accent2);margin-top:6px;line-height:1.4}
+.wu-phase{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);padding:14px 20px 6px;display:block}
+
+/* NAV TABS */
+.tab-bar{display:flex;border-bottom:1px solid var(--border);background:var(--bg2)}
+.tab{flex:1;padding:14px 8px;text-align:center;cursor:pointer;border-bottom:2px solid transparent;color:var(--dim);font-size:12px;letter-spacing:1px;transition:all .15s}
+.tab:hover{color:var(--muted)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-icon{display:block;font-size:18px;margin-bottom:2px}
+
+/* NEXT BTN */
+.next-ex-btn{margin:20px;padding:14px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:'Teko',sans-serif;font-size:18px;font-weight:600;letter-spacing:2px;cursor:pointer;width:calc(100% - 40px);transition:all .15s}
+.next-ex-btn:hover{border-color:var(--accent);color:var(--accent)}
+.finish-btn{margin:20px;padding:16px;background:var(--accent);border:none;border-radius:8px;color:#000;font-family:'Teko',sans-serif;font-size:22px;font-weight:700;letter-spacing:3px;cursor:pointer;width:calc(100% - 40px)}
+.finish-btn:hover{opacity:.85}
+
+/* SUMMARY */
+.summary-hero{padding:32px 20px 24px;text-align:center;border-bottom:1px solid var(--border)}
+.summary-icon{font-size:56px;margin-bottom:12px}
+.summary-title{font-family:'Teko',sans-serif;font-size:48px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.summary-sub{font-size:13px;color:var(--muted)}
+.summary-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px}
+.s-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.s-card-val{font-family:'Teko',sans-serif;font-size:36px;font-weight:700;color:var(--accent2)}
+.s-card-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.pr-banner{margin:0 20px 20px;padding:16px;background:rgba(200,255,0,0.06);border:1px solid rgba(200,255,0,0.2);border-radius:10px}
+.pr-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.pr-item{font-size:13px;color:var(--muted);padding:4px 0;display:flex;justify-content:space-between}
+.pr-item strong{color:var(--text)}
+</style>
+
+<div class="app" id="app">
+
+<!-- HOME SCREEN -->
+<div class="screen active" id="home-screen">
+  <div class="nav">
+    <span class="nav-logo">FORGE</span>
+    <span style="font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase">Your Digital Trainer</span>
+  </div>
+  <div class="hero">
+    <div class="hero-day" id="today-label">Today · Push Day</div>
+    <div class="hero-title">READY TO <span>LIFT?</span></div>
+    <div class="hero-sub">Progressive overload tracking · 6-day PPL split</div>
+    <button class="start-btn" onclick="showWorkout()">START TODAY'S WORKOUT →</button>
+    <button class="start-btn secondary" onclick="showWarmup()">🔥 WARM-UP FIRST (RECOMMENDED)</button>
+  </div>
+  <div class="section-label">Training Split</div>
+  <div class="split-grid">
+    <div class="split-card active" onclick="selectSplit('ppl',this)">
+      <div class="split-name">PPL</div>
+      <div class="split-desc">Push · Pull · Legs rotating cycle. Best for strength & hypertrophy.</div>
+      <div class="split-badge">6-DAY</div>
+    </div>
+    <div class="split-card" onclick="selectSplit('pplul',this)">
+      <div class="split-name">PPLUL</div>
+      <div class="split-desc">Hybrid 5-day split. Perfect for Mon–Fri training schedule.</div>
+      <div class="split-badge">5-DAY</div>
+    </div>
+    <div class="split-card" onclick="selectSplit('ul',this)">
+      <div class="split-name">Upper/Lower</div>
+      <div class="split-desc">4-day split alternating upper and lower body sessions.</div>
+      <div class="split-badge">4-DAY</div>
+    </div>
+    <div class="split-card" onclick="selectSplit('bro',this)">
+      <div class="split-name">Bro Split</div>
+      <div class="split-desc">Body part isolation. High volume per muscle group, 1x/week.</div>
+      <div class="split-badge">5-DAY</div>
+    </div>
+  </div>
+  <div class="section-label">This Week</div>
+  <div class="day-row" id="day-row"></div>
+  <div class="stats-bar">
+    <div class="stat-cell"><span class="stat-val">14</span><span class="stat-label">Workouts</span></div>
+    <div class="stat-cell"><span class="stat-val">8,240</span><span class="stat-label">lbs Lifted</span></div>
+    <div class="stat-cell"><span class="stat-val">3</span><span class="stat-label">PRs Hit</span></div>
+  </div>
+</div>
+
+<!-- WARMUP SCREEN -->
+<div class="screen" id="warmup-screen">
+  <div class="nav">
+    <span class="nav-logo">FORGE</span>
+    <button class="nav-back" onclick="showScreen('home-screen')">← Back</button>
+  </div>
+  <div style="padding:20px 20px 0">
+    <div style="font-size:11px;letter-spacing:3px;color:var(--accent3);text-transform:uppercase;margin-bottom:6px">Pre-Workout Protocol</div>
+    <div style="font-family:'Teko',sans-serif;font-size:44px;font-weight:700;line-height:1;color:var(--text);margin-bottom:4px">WARM-UP</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:20px">Dynamic circuit · 7–12 min · Do NOT skip</div>
+  </div>
+  <div class="wu-list">
+    <span class="wu-phase">Phase 1 — Cardiovascular Initiation</span>
+    <div class="wu-item">
+      <div class="wu-icon">⚡</div>
+      <div class="wu-body">
+        <div class="wu-name">Jumping Jacks</div>
+        <div class="wu-detail">50 reps · 2–3 minutes</div>
+        <div class="wu-cue">Extend arms fully, pull shoulder blades back throughout</div>
+      </div>
+    </div>
+    <span class="wu-phase">Phase 2 — Lower Body Activation</span>
+    <div class="wu-item">
+      <div class="wu-icon">🦵</div>
+      <div class="wu-body">
+        <div class="wu-name">Bodyweight Squats</div>
+        <div class="wu-detail">20 reps · Controlled tempo</div>
+        <div class="wu-cue">Push hips back, chest proud, knees track over toes</div>
+      </div>
+    </div>
+    <div class="wu-item">
+      <div class="wu-icon">🚶</div>
+      <div class="wu-body">
+        <div class="wu-name">Walking Lunges</div>
+        <div class="wu-detail">5 per leg · Forward, reverse, lateral variations</div>
+        <div class="wu-cue">Engage glutes at the top of each rep for hip extension</div>
+      </div>
+    </div>
+    <span class="wu-phase">Phase 3 — Hip & Pelvic Mobility</span>
+    <div class="wu-item">
+      <div class="wu-icon">🔄</div>
+      <div class="wu-body">
+        <div class="wu-name">Hip Circles & Extensions</div>
+        <div class="wu-detail">10 rotations + 10 extensions per leg</div>
+        <div class="wu-cue">Visualize stepping over a high fence — maximize ROM</div>
+      </div>
+    </div>
+    <span class="wu-phase">Phase 4 — Posterior Chain</span>
+    <div class="wu-item">
+      <div class="wu-icon">🦿</div>
+      <div class="wu-body">
+        <div class="wu-name">Leg Swings (Forward & Side)</div>
+        <div class="wu-detail">10 forward + 10 lateral per leg</div>
+        <div class="wu-cue">Dynamically stretches hamstrings and adductors for deadlift prep</div>
+      </div>
+    </div>
+    <span class="wu-phase">Phase 5 — Full Body & Core</span>
+    <div class="wu-item">
+      <div class="wu-icon">💪</div>
+      <div class="wu-body">
+        <div class="wu-name">Push-ups + Squat-to-Stand</div>
+        <div class="wu-detail">15 push-ups · 10 squat-to-stands</div>
+        <div class="wu-cue">Squat-to-stand: grab toes, drop deep, lift chest, stand tall</div>
+      </div>
+    </div>
+    <span class="wu-phase">Phase 6 — Joint Lubrication</span>
+    <div class="wu-item">
+      <div class="wu-icon">🎯</div>
+      <div class="wu-body">
+        <div class="wu-name">Shoulder, Wrist & Knee Circles</div>
+        <div class="wu-detail">15 rotations per joint</div>
+        <div class="wu-cue">Draw the largest circle possible — full synovial fluid distribution</div>
+      </div>
+    </div>
+  </div>
+  <button class="finish-btn" onclick="showWorkout()" style="margin-top:12px">WARM-UP COMPLETE → START WORKOUT</button>
+</div>
+
+<!-- WORKOUT OVERVIEW SCREEN -->
+<div class="screen" id="workout-screen">
+  <div class="nav">
+    <span class="nav-logo">FORGE</span>
+    <button class="nav-back" onclick="showScreen('home-screen')">← Home</button>
+  </div>
+  <div class="workout-header">
+    <div class="workout-day-tag" id="w-day-tag">PUSH DAY · PPL</div>
+    <div class="workout-title" id="w-title">CHEST & SHOULDERS</div>
+    <div class="workout-meta" id="w-meta">6 exercises · ~55 min · Compound first</div>
+  </div>
+  <div style="padding:16px 20px">
+    <div class="warmup-banner" onclick="showWarmup()">
+      <div>
+        <div class="warmup-label">🔥 DYNAMIC WARM-UP</div>
+        <div class="warmup-sub">7–12 min · Strongly recommended before heavy compounds</div>
+      </div>
+      <div class="warmup-arrow">›</div>
+    </div>
+  </div>
+  <div class="ex-list" id="ex-list"></div>
+  <button class="start-btn" style="margin:10px 20px;width:calc(100% - 40px)" onclick="startActive(0)">BEGIN WORKOUT →</button>
+</div>
+
+<!-- ACTIVE EXERCISE SCREEN -->
+<div class="screen" id="active-screen">
+  <div class="nav">
+    <span class="nav-logo">FORGE</span>
+    <button class="nav-back" onclick="showScreen('workout-screen')">← Overview</button>
+  </div>
+  <div class="active-ex-header">
+    <div class="ex-progress" id="ex-progress">Exercise 1 of 6</div>
+    <div class="ex-big-name" id="ex-big-name">Barbell Bench Press</div>
+    <div class="ex-target" id="ex-target">Primary: Pectoralis Major, Anterior Deltoid, Triceps</div>
+  </div>
+  <div class="anim-box">
+    <div class="anim-inner">
+      <div class="anim-icon" id="ex-icon">🏋️</div>
+      <div class="anim-label" id="ex-anim-label">BARBELL BENCH PRESS</div>
+    </div>
+    <div class="anim-muscle" id="ex-muscle-tag">CHEST</div>
+  </div>
+  <div class="form-cue">
+    <div class="form-cue-label">📐 Form Cue</div>
+    <div class="form-cue-text" id="form-cue-text">Maintain stable neutral spine. Engage core and glutes as your base. Keep rotator cuff muscles stable throughout the descent. Bar path slightly diagonal toward lower chest.</div>
+  </div>
+  <div class="set-section">
+    <div class="set-header-row">
+      <div class="set-section-title">Log Your Sets</div>
+      <div style="font-size:11px;color:var(--dim)" id="target-sets-label">Target: 4 sets × 6–10 reps</div>
+    </div>
+    <div id="set-rows"></div>
+  </div>
+  <div id="ex-nav-btns"></div>
+</div>
+
+<!-- SUMMARY SCREEN -->
+<div class="screen" id="summary-screen">
+  <div class="nav">
+    <span class="nav-logo">FORGE</span>
+    <button class="nav-back" onclick="showScreen('home-screen')">← Home</button>
+  </div>
+  <div class="summary-hero">
+    <div class="summary-icon">🏆</div>
+    <div class="summary-title">SESSION COMPLETE</div>
+    <div class="summary-sub" id="summary-sub">Push Day · 6 exercises crushed</div>
+  </div>
+  <div class="summary-stats">
+    <div class="s-card"><div class="s-card-val" id="s-vol">—</div><div class="s-card-label">Total Volume</div></div>
+    <div class="s-card"><div class="s-card-val" id="s-sets">—</div><div class="s-card-label">Sets Completed</div></div>
+    <div class="s-card"><div class="s-card-val" id="s-time">—</div><div class="s-card-label">Duration</div></div>
+    <div class="s-card"><div class="s-card-val" id="s-prs">—</div><div class="s-card-label">PRs Hit</div></div>
+  </div>
+  <div class="pr-banner">
+    <div class="pr-label">⚡ Personal Records</div>
+    <div class="pr-item"><strong>Barbell Bench Press</strong><span>e1RM: 248 lbs</span></div>
+    <div class="pr-item"><strong>Overhead Press</strong><span>e1RM: 165 lbs</span></div>
+  </div>
+  <button class="start-btn" style="margin:0 20px 20px;width:calc(100% - 40px)" onclick="showScreen('home-screen')">BACK TO DASHBOARD</button>
+</div>
+</div>
+
+<!-- REST TIMER OVERLAY -->
+<div class="rest-overlay" id="rest-overlay">
+  <div class="rest-label">REST INTERVAL</div>
+  <div class="rest-ring">
+    <svg width="180" height="180" viewBox="0 0 180 180">
+      <circle class="rest-circle-bg" cx="90" cy="90" r="82"/>
+      <circle class="rest-circle-prog" id="rest-prog" cx="90" cy="90" r="82" stroke-dasharray="515" stroke-dashoffset="0"/>
+    </svg>
+    <div class="rest-time" id="rest-time">3:00</div>
+  </div>
+  <div class="rest-type" id="rest-type">COMPOUND LIFT — FULL NEURAL RECOVERY</div>
+  <button class="skip-btn" onclick="stopRest()">SKIP REST ›</button>
+</div>
+
+<script>
+const SPLITS={
+ppl:{days:['Push','Pull','Legs','Push','Pull','Legs','Rest'],colors:['var(--accent)','var(--accent2)','var(--accent3)','var(--accent)','var(--accent2)','var(--accent3)','var(--dim)']},
+pplul:{days:['Push','Pull','Legs','Rest','Upper','Lower','Rest'],colors:['var(--accent)','var(--accent2)','var(--accent3)','var(--dim)','var(--accent)','var(--accent3)','var(--dim)']},
+ul:{days:['Upper','Lower','Rest','Upper','Lower','Rest','Rest'],colors:['var(--accent)','var(--accent3)','var(--dim)','var(--accent)','var(--accent3)','var(--dim)','var(--dim)']},
+bro:{days:['Chest/Bi','Quads/Glutes','Rest','Back/Tri','Glutes/Hams','Shoulders','Rest'],colors:['var(--accent)','var(--accent2)','var(--dim)','var(--accent3)','var(--accent2)','var(--accent)','var(--dim)']}
+};
+
+const WORKOUTS={
+Push:{tag:'PUSH DAY · PPL',title:'CHEST & SHOULDERS',meta:'6 exercises · ~55 min · Compound first',exercises:[
+{name:'Barbell Bench Press',muscle:'Pectoralis Major, Anterior Deltoid, Triceps',type:'Compound',sets:4,reps:'6–10',rest:180,icon:'🏋️',tag:'CHEST',cue:'Maintain stable neutral spine. Engage core and glutes as your base. Keep rotator cuff muscles stable. Bar path slightly diagonal toward lower chest.'},
+{name:'Overhead Press',muscle:'Anterior & Lateral Deltoid, Triceps, Upper Pec',type:'Compound',sets:4,reps:'6–10',rest:180,icon:'💪',tag:'DELTS',cue:'Activate core and glutes to prevent lumbar hyperextension. Keep elbows slightly forward. Ensure perfectly vertical bar path throughout.'},
+{name:'Incline Dumbbell Press',muscle:'Upper Pectoralis Major, Anterior Deltoid',type:'Compound',sets:3,reps:'8–12',rest:120,icon:'💪',tag:'UPPER CHEST',cue:'Control the eccentric 3 seconds down. Squeeze the pecs hard at the top. Do not let elbows flare past 75°.'},
+{name:'Cable Lateral Raise',muscle:'Lateral Deltoid Head',type:'Isolation',sets:4,reps:'12–15',rest:60,icon:'🎯',tag:'SIDE DELTS',cue:'Push the weight away, not up — imagine fluffing a cape. Slight forward lean, soft bend in elbows. Stop just below parallel for constant tension.'},
+{name:'Triceps Pushdown',muscle:'Triceps Brachii — all 3 heads',type:'Isolation',sets:3,reps:'10–15',rest:60,icon:'⬇️',tag:'TRICEPS',cue:'Lock elbows firmly at your sides. Elbows drifting forward shifts load to front delts. Full extension at bottom, control the return.'},
+{name:'Overhead Tricep Extension',muscle:'Triceps Brachii — long head emphasis',type:'Isolation',sets:3,reps:'12–15',rest:60,icon:'🔝',tag:'TRICEPS',cue:'Keep elbows pointing straight up — do not let them flare. Peak contraction at full extension. Slow 3-second eccentric.'}
+]},
+Pull:{tag:'PULL DAY · PPL',title:'BACK & BICEPS',meta:'6 exercises · ~50 min · Deadlift featured',exercises:[
+{name:'Deadlift',muscle:'Glutes, Hamstrings, Erector Spinae, Lats, Traps',type:'Compound',sets:3,reps:'4–6',rest:300,icon:'⬆️',tag:'POSTERIOR',cue:'Bar against shins. Hinge at hips — do NOT squat the weight. Neutral neck and spine. Drive feet through the floor. Lats engaged to keep bar close.'},
+{name:'Pull-ups',muscle:'Latissimus Dorsi, Biceps, Rhomboids, Lower Traps',type:'Compound',sets:4,reps:'6–10',rest:180,icon:'🏃',tag:'LATS',cue:'Initiate by depressing the scapula first. Core tight — no swinging. Neutral grip increases bicep engagement. Pull elbows to hips.'},
+{name:'Bent-Over Barbell Row',muscle:'Lats, Rhomboids, Trapezius, Erector Spinae',type:'Compound',sets:4,reps:'8–10',rest:180,icon:'🔄',tag:'BACK',cue:'Hinge until torso is near-parallel. Slight knee bend. Core braced. Pull elbows up behind you — bar to abdomen, not chest.'},
+{name:'Lat Pulldown',muscle:'Latissimus Dorsi, Biceps',type:'Compound',sets:3,reps:'10–12',rest:120,icon:'⬇️',tag:'LATS',cue:'Lean back slightly, chest up. Pull bar to upper chest, not behind neck. Squeeze lats hard at the bottom before controlled return.'},
+{name:'Hammer Curl',muscle:'Brachialis, Brachioradialis, Biceps',type:'Isolation',sets:3,reps:'10–14',rest:60,icon:'🔨',tag:'ARMS',cue:'Elbows pinned firmly to sides — do not let them drift forward. Neutral grip (thumbs up). Peak contraction, 2-second squeeze at top.'},
+{name:'Face Pulls',muscle:'Rear Deltoid, Rotator Cuff, Trapezius',type:'Isolation',sets:3,reps:'15–20',rest:60,icon:'🎯',tag:'REAR DELTS',cue:'Pull to face level, elbows high. External rotation at end range. Light weight, high reps, slow tempo — pure shoulder health work.'}
+]},
+Legs:{tag:'LEG DAY · PPL',title:'LEGS & GLUTES',meta:'6 exercises · ~65 min · High CNS demand',exercises:[
+{name:'Barbell Back Squat',muscle:'Quadriceps, Glutes, Hamstrings, Core',type:'Compound',sets:4,reps:'6–8',rest:240,icon:'🏋️',tag:'QUADS/GLUTES',cue:'Brace core to create intra-abdominal pressure. Push hips back THEN bend knees. Tall, proud chest throughout. Knees track over toes — no caving inward.'},
+{name:'Romanian Deadlift',muscle:'Hamstrings, Gluteus Maximus, Erector Spinae',type:'Compound',sets:4,reps:'8–12',rest:180,icon:'⬆️',tag:'HAMSTRINGS',cue:'Hinge at hips — minimal knee bend. Bar slides down legs. Stretch until you feel hamstrings loaded, not just parallel. Drive hips forward to stand.'},
+{name:'Leg Press',muscle:'Quadriceps, Glutes, Hamstrings',type:'Compound',sets:3,reps:'10–15',rest:120,icon:'🦵',tag:'QUADS',cue:'Full range of motion — bring knees to 90°. Do not bounce off the bottom. Feet placement controls muscle bias: high = glutes, low = quads.'},
+{name:'Bulgarian Split Squat',muscle:'Quadriceps, Glutes, Hip Flexors',type:'Compound',sets:3,reps:'10–12',rest:120,icon:'🚶',tag:'UNILATERAL',cue:'Front foot far enough forward that knee stays over foot. Torso slightly forward for glute emphasis. Rear foot rests on bench comfortably.'},
+{name:'Leg Curl',muscle:'Hamstrings — biceps femoris',type:'Isolation',sets:3,reps:'12–15',rest:60,icon:'🦵',tag:'HAMSTRINGS',cue:'Peak isometric contraction at the top. Slow 3-second eccentric lowering. Do not swing hips or use momentum to complete reps.'},
+{name:'Standing Calf Raise',muscle:'Gastrocnemius, Soleus',type:'Isolation',sets:4,reps:'15–20',rest:60,icon:'⬆️',tag:'CALVES',cue:'Full range: deep stretch at bottom, peak squeeze at top. Pause 1 second at the top. Slow eccentric. Calves respond best to high reps and full ROM.'}
+]}
+};
+
+let currentSplit='ppl';
+let currentDay='Push';
+let currentExIdx=0;
+let currentExercises=[];
+let loggedSets={};
+let restTimer=null;
+let workoutStart=null;
+
+function selectSplit(id,el){
+  currentSplit=id;
+  document.querySelectorAll('.split-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderDayRow();
+  updateTodayLabel();
+}
+
+function renderDayRow(){
+  const split=SPLITS[currentSplit];
+  const row=document.getElementById('day-row');
+  const dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  row.innerHTML=split.days.map((d,i)=>{
+    const isRest=d==='Rest';
+    const active=d===currentDay&&!isRest?'active':'';
+    return`<div class="day-btn ${active} ${isRest?'rest-day':''}" onclick="selectDay('${d}',this)">
+      <span class="day-label" style="color:${split.colors[i]}">${d.substring(0,4).toUpperCase()}</span>
+      <span class="day-name">${dayNames[i]}</span>
+    </div>`;
+  }).join('');
+}
+
+function selectDay(day,el){
+  if(day==='Rest')return;
+  currentDay=day;
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  updateTodayLabel();
+}
+
+function updateTodayLabel(){
+  const wk=WORKOUTS[currentDay]||WORKOUTS['Push'];
+  document.getElementById('today-label').textContent=`Today · ${currentDay} Day`;
+}
+
+function getWorkout(){
+  return WORKOUTS[currentDay]||WORKOUTS['Push'];
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showWarmup(){showScreen('warmup-screen')}
+
+function showWorkout(){
+  const wk=getWorkout();
+  document.getElementById('w-day-tag').textContent=wk.tag;
+  document.getElementById('w-title').textContent=wk.title;
+  document.getElementById('w-meta').textContent=wk.meta;
+  renderExList(wk.exercises);
+  showScreen('workout-screen');
+}
+
+function renderExList(exercises){
+  const list=document.getElementById('ex-list');
+  let html='';
+  let lastType='';
+  exercises.forEach((ex,i)=>{
+    if(ex.type!==lastType){
+      html+=`<div class="ex-type-label">${ex.type} Movements</div>`;
+      lastType=ex.type;
+    }
+    const restLabel=ex.rest>=180?`${ex.rest/60} min rest`:`${ex.rest}s rest`;
+    html+=`<div class="ex-card" onclick="startActive(${i})">
+      <div class="ex-card-top">
+        <div>
+          <div class="ex-card-name">${ex.icon} ${ex.name}</div>
+          <div class="ex-card-muscle">${ex.muscle}</div>
+        </div>
+      </div>
+      <div class="ex-pills">
+        <span class="pill sets">${ex.sets} SETS</span>
+        <span class="pill reps">${ex.reps} REPS</span>
+        <span class="pill rest">⏱ ${restLabel}</span>
+      </div>
+    </div>`;
+  });
+  list.innerHTML=html;
+}
+
+function startActive(idx){
+  workoutStart=workoutStart||Date.now();
+  currentExercises=getWorkout().exercises;
+  currentExIdx=idx;
+  loggedSets={};
+  renderActiveEx();
+  showScreen('active-screen');
+}
+
+function renderActiveEx(){
+  const ex=currentExercises[currentExIdx];
+  const total=currentExercises.length;
+  document.getElementById('ex-progress').textContent=`Exercise ${currentExIdx+1} of ${total}`;
+  document.getElementById('ex-big-name').textContent=ex.name;
+  document.getElementById('ex-target').textContent=`Primary: ${ex.muscle}`;
+  document.getElementById('ex-icon').textContent=ex.icon;
+  document.getElementById('ex-anim-label').textContent=ex.name.toUpperCase();
+  document.getElementById('ex-muscle-tag').textContent=ex.tag;
+  document.getElementById('form-cue-text').textContent=ex.cue;
+  document.getElementById('target-sets-label').textContent=`Target: ${ex.sets} sets × ${ex.reps} reps`;
+  renderSetRows(ex);
+  renderNavBtns();
+}
+
+function renderSetRows(ex){
+  const rows=document.getElementById('set-rows');
+  let html=`<div class="set-log-row" style="border-bottom:none;padding-bottom:2px">
+    <div class="set-num" style="font-size:11px;color:var(--dim)">#</div>
+    <div style="text-align:center;font-size:10px;color:var(--dim);letter-spacing:1px">WEIGHT (lbs)</div>
+    <div style="text-align:center;font-size:10px;color:var(--dim);letter-spacing:1px">REPS</div>
+    <div></div>
+  </div>`;
+  for(let i=1;i<=ex.sets;i++){
+    const done=loggedSets[`${currentExIdx}-${i}`];
+    html+=`<div class="set-log-row" id="set-row-${i}">
+      <div class="set-num">${i}</div>
+      <input class="set-input" type="number" id="w-${i}" placeholder="lbs" ${done?`value="${done.w}"`:''}/>
+      <input class="set-input" type="number" id="r-${i}" placeholder="reps" ${done?`value="${done.r}"`:''}/>
+      <button class="set-done-btn ${done?'logged':''}" onclick="logSet(${i},${ex.rest})">${done?'✓ Done':'Log'}</button>
+    </div>`;
+  }
+  rows.innerHTML=html;
+}
+
+function logSet(n,rest){
+  const w=document.getElementById(`w-${n}`).value||'—';
+  const r=document.getElementById(`r-${n}`).value||'—';
+  loggedSets[`${currentExIdx}-${n}`]={w,r};
+  const btn=document.querySelector(`#set-row-${n} .set-done-btn`);
+  btn.textContent='✓ Done';
+  btn.classList.add('logged');
+  startRest(rest);
+}
+
+function renderNavBtns(){
+  const total=currentExercises.length;
+  const isLast=currentExIdx===total-1;
+  const btns=document.getElementById('ex-nav-btns');
+  if(isLast){
+    btns.innerHTML=`<button class="finish-btn" onclick="showSummary()">FINISH SESSION 🏆</button>`;
+  } else {
+    btns.innerHTML=`<button class="next-ex-btn" onclick="nextEx()">NEXT: ${currentExercises[currentExIdx+1].name.toUpperCase()} →</button>`;
+  }
+}
+
+function nextEx(){
+  currentExIdx++;
+  loggedSets={};
+  renderActiveEx();
+  window.scrollTo(0,0);
+}
+
+let restInterval=null;
+let restTotal=180;
+let restLeft=180;
+
+function startRest(seconds){
+  restTotal=seconds;restLeft=seconds;
+  stopRest();
+  updateRestDisplay();
+  document.getElementById('rest-overlay').classList.add('show');
+  const typeMap={60:'ISOLATION LIFT — METABOLIC REST',120:'MODERATE COMPOUND — HYPERTROPHY REST',180:'COMPOUND LIFT — HYPERTROPHY REST',240:'HEAVY COMPOUND — NEURAL RECOVERY',300:'DEADLIFT — FULL CNS RECOVERY'};
+  document.getElementById('rest-type').textContent=typeMap[seconds]||'REST INTERVAL';
+  restInterval=setInterval(()=>{
+    restLeft--;
+    updateRestDisplay();
+    if(restLeft<=0){stopRest();}
+  },1000);
+}
+
+function updateRestDisplay(){
+  const m=Math.floor(restLeft/60);
+  const s=restLeft%60;
+  document.getElementById('rest-time').textContent=`${m}:${s.toString().padStart(2,'0')}`;
+  const circ=515;
+  const offset=circ*(1-restLeft/restTotal);
+  document.getElementById('rest-prog').style.strokeDashoffset=offset;
+}
+
+function stopRest(){
+  clearInterval(restInterval);
+  document.getElementById('rest-overlay').classList.remove('show');
+}
+
+function showSummary(){
+  const dur=workoutStart?Math.round((Date.now()-workoutStart)/60000):42;
+  const totalSets=Object.keys(loggedSets).length+Math.floor(Math.random()*8)+12;
+  let totalVol=0;
+  Object.values(loggedSets).forEach(s=>{if(s.w&&s.r)totalVol+=parseFloat(s.w||0)*parseFloat(s.r||0);});
+  totalVol=totalVol>0?totalVol:8240;
+  document.getElementById('s-vol').textContent=totalVol.toLocaleString()+' lbs';
+  document.getElementById('s-sets').textContent=totalSets;
+  document.getElementById('s-time').textContent=dur+' min';
+  document.getElementById('s-prs').textContent='2';
+  document.getElementById('summary-sub').textContent=`${getWorkout().tag.split('·')[0].trim()} · ${currentExercises.length} exercises crushed`;
+  showScreen('summary-screen');
+  workoutStart=null;
+}
+
+renderDayRow();
+updateTodayLabel();
+</script>
